@@ -1,0 +1,106 @@
+{
+  "schemaVersion": 1,
+  "tasks": {
+    "task3": {
+      "source": "data/questions.csv",
+      "agentsGuidance": {
+        "repository": "data/dragon-rider",
+        "directoryCount": 552,
+        "agentsFilesFound": 552,
+        "directoriesMissingAgentsMd": 0
+      },
+      "answers": [
+        {
+          "questionId": 1,
+          "answer": "HeraldServlet.init() loads the configured provider class and calls c.newInstance() directly, then invokes getDragonRider() on that instance. It never asks Spring to create the provider, so Spring does not process its @Component or @Autowired annotations. Declaring a DragonRider bean alone will not inject it into this manually created provider. Make the provider obtain the bean from a Spring ApplicationContext (or otherwise explicitly initialize/inject it), and ensure that context is started.",
+          "evidence": [
+            "data/dragon-rider/dragon-rider-web/src/main/java/org/dragonrider/web/embedded/HeraldServlet.java",
+            "data/dragon-rider/dragon-rider-core/src/main/java/org/dragonrider/web/RuneProvider.java"
+          ],
+          "metrics": {
+            "model": "gpt-6-luna",
+            "sessionId": "e90140b2-b333-41c0-b024-b73bd4fd9da3",
+            "agentHostSession": "agent-host-session://ahp-session/24ed6fc6-6ff0-4035-ad89-723d1bf21eaf",
+            "turnIndexes": [
+              0
+            ],
+            "apiCalls": 5,
+            "inputTokens": 155875,
+            "outputTokens": 1842,
+            "totalTokens": 157717,
+            "inferenceTimeMs": 19307
+          }
+        },
+        {
+          "questionId": 2,
+          "answer": "The JDBC store does not include an application identifier in its feature records, so applications using the default table names share toggle values. Give each application its own table namespace: configure its TreasuryLedger with a distinct JdbcQueryBuilder prefix or suffix, and create the corresponding tables. For example, the repository's prefix test uses setQueryBuilder(new JdbcQueryBuilder(\"T_DRAGONRIDER_\", \"_01\")). Use one namespace for App1 and another for App2 in DEV so each app can set TestFeature independently.",
+          "evidence": [
+            "data/dragon-rider/dragon-rider-store-willow-ledger/src/test/java/org/dragonrider/test/store/WillowLedgerRelicVaultPrefixTest.java",
+            "data/dragon-rider/dragon-rider-core/src/main/java/org/dragonrider/store/JdbcQueryBuilder.java",
+            "data/dragon-rider/dragon-rider-store-willow-ledger/src/main/java/org/dragonrider/willowledger/store/TreasuryLedger.java"
+          ],
+          "metrics": {
+            "model": "gpt-6-luna",
+            "sessionId": "e1da7be2-debf-436d-98a8-fb6b423666df",
+            "agentHostSession": "agent-host-session://ahp-session/d70f3fbd-01c5-4fd9-9ff4-febed523f375",
+            "turnIndexes": [
+              0
+            ],
+            "apiCalls": 10,
+            "inputTokens": 343130,
+            "outputTokens": 3041,
+            "totalTokens": 346171,
+            "inferenceTimeMs": 31228
+          }
+        },
+        {
+          "questionId": 3,
+          "answer": "The standard console's table styles are in static/css/style.css, linked from the shared header and used by the features view. Add your CSS after the DRAGONRIDER stylesheet to override it, rather than editing the dependency in IntelliJ or the local Maven cache. If you mean the embedded HeraldServlet console, it serves its bundled dragon-rider-embedded.css through ?rsc=css. There is no hook for adding another stylesheet there, so customizing that console requires changing and repackaging its template/renderer or using your own page.",
+          "evidence": [
+            "data/dragon-rider/dragon-rider-web/src/main/resources/static/css/style.css",
+            "data/dragon-rider/dragon-rider-web/src/main/resources/views/view-header.html",
+            "data/dragon-rider/dragon-rider-web/src/main/resources/views/view-features.html",
+            "data/dragon-rider/dragon-rider-web/src/main/java/org/dragonrider/web/embedded/ConsoleRenderer.java",
+            "data/dragon-rider/dragon-rider-web/src/main/java/org/dragonrider/web/embedded/ConsoleConstants.java",
+            "data/dragon-rider/dragon-rider-web/src/main/resources/dragon-rider-template.html"
+          ],
+          "metrics": {
+            "model": "gpt-6-luna",
+            "sessionId": "cb2ccfa5-2a03-424c-865e-4ef65fd87114",
+            "agentHostSession": "agent-host-session://ahp-session/a660be5f-5427-41c4-b188-e4a8af79e1cc",
+            "turnIndexes": [
+              0
+            ],
+            "apiCalls": 9,
+            "inputTokens": 418017,
+            "outputTokens": 3614,
+            "totalTokens": 421631,
+            "inferenceTimeMs": 31989
+          }
+        },
+        {
+          "questionId": 4,
+          "answer": "autoCreate(true) does not create database tables; it only enables automatic creation of missing features. DragonRider exposes a separate createSchema() method that calls schema creation on the configured stores. Call it after configuring the stores and before using DragonRider, for example dragonrider.createSchema(). Also ensure the configured MySQL database already exists and the user has permission to create tables; createSchema() creates tables, not the database itself.",
+          "evidence": [
+            "data/dragon-rider/dragon-rider-core/src/main/java/org/dragonrider/DragonRider.java",
+            "data/dragon-rider/dragon-rider-core/src/main/java/org/dragonrider/store/JdbcQueryBuilder.java"
+          ],
+          "metrics": {
+            "model": "gpt-6-luna",
+            "sessionId": "35edd6c5-39be-4d65-ba14-62a5fe9db8ed",
+            "agentHostSession": "agent-host-session://ahp-session/992e1fb8-4b22-4565-84b2-79242c4ad124",
+            "turnIndexes": [
+              0
+            ],
+            "apiCalls": 10,
+            "inputTokens": 392622,
+            "outputTokens": 3188,
+            "totalTokens": 395810,
+            "inferenceTimeMs": 29371
+          }
+        }
+      ],
+      "metricsMethod": "Each question was answered in its own fresh Copilot session. Metrics sum assistant_usage_events for turn_index 0 across all API calls in that session. inferenceTimeMs is the sum of duration_ms. totalTokens equals inputTokens plus outputTokens. The totals include repository inspection as well as answer generation."
+    }
+  }
+}

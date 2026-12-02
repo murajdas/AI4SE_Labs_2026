@@ -1,0 +1,100 @@
+{
+  "schemaVersion": 1,
+  "tasks": {
+    "task2": {
+      "source": "data/questions.csv",
+      "conversation": {
+        "parentSessionId": "fcb1e358-b52d-4492-83db-39b1eed4240a",
+        "chatId": "748bedd7-47bd-40bb-b2d6-aa749a52a41d",
+        "usageSessionId": "eebbe162-7006-4b71-a81f-aa0d842f567a"
+      },
+      "answers": [
+        {
+          "questionId": 1,
+          "answer": "HeraldServlet constructs the RuneProvider itself with Class.forName(...).newInstance(). That instance is not Spring-managed, so Spring does not process its @Autowired field; declaring DragonRider as an XML bean does not inject it into an object created outside the Spring context. Register DragonRoost as a Spring bean and have the servlet obtain that bean instead of constructing it reflectively. Ensure annotation injection is enabled in the relevant Spring context.",
+          "evidence": [
+            "data/dragon-rider/dragon-rider-web/src/main/java/org/dragonrider/web/embedded/HeraldServlet.java",
+            "data/dragon-rider/dragon-rider-core/src/main/java/org/dragonrider/web/RuneProvider.java",
+            "data/dragon-rider/dragon-rider-web/src/main/java/org/dragonrider/web/DragonRiderServlet.java"
+          ],
+          "metrics": {
+            "model": "gpt-6-luna",
+            "sessionId": "eebbe162-7006-4b71-a81f-aa0d842f567a",
+            "turnIndexes": [0],
+            "apiCalls": 5,
+            "inputTokens": 120164,
+            "outputTokens": 1888,
+            "totalTokens": 122052,
+            "inferenceTimeMs": 17467
+          }
+        },
+        {
+          "questionId": 2,
+          "answer": "Keep TestFeature enabled in the shared TreasuryLedger; toggling it per app would change the shared state. Instead, use a per-check ToggleDoctrine override based on each app's ToggleContext. For example, an AppStrategy can return \"App1\".equals(context.getString(\"app\")); pass an App1 or App2 context to dragonRider.checkOveridingStrategy(\"TestFeature\", new AppStrategy(), context). This evaluates true for App1 and false for App2 while the shared ledger state remains ON.",
+          "evidence": [
+            "data/dragon-rider/dragon-rider-core/src/main/java/org/dragonrider/DragonRider.java",
+            "data/dragon-rider/dragon-rider-core/src/main/java/org/dragonrider/core/ToggleContext.java",
+            "data/dragon-rider/dragon-rider-core/src/main/java/org/dragonrider/strategy/RevolvingDoctrine.java",
+            "data/dragon-rider/dragon-rider-store-willow-ledger/src/test/resources/applicationContext-jdbc-test.xml"
+          ],
+          "metrics": {
+            "model": "gpt-6-luna",
+            "sessionId": "eebbe162-7006-4b71-a81f-aa0d842f567a",
+            "turnIndexes": [1, 2],
+            "apiCalls": 8,
+            "inputTokens": 335144,
+            "outputTokens": 5060,
+            "totalTokens": 340204,
+            "inferenceTimeMs": 34765
+          }
+        },
+        {
+          "questionId": 3,
+          "answer": "In IntelliJ, trace HeraldServlet's renderResources call to ConsoleRenderer.getCSS() and ConsoleConstants.RESOURCE_CSS_FILE. The embedded source has a filename mismatch: the constant requests dragonrider-embedded.css, but the resource in this checkout is dragon-rider-embedded.css. The classloader lookup fails if the names do not match, so fix the constant or rename the resource before expecting CSS changes to work. For a clipped table, add horizontal scrolling to its .widget-content wrapper and allow cell text to wrap. Make the change in a fork/source checkout, build and use a new dragon-rider-web Maven artifact, and update the application dependency rather than editing IntelliJ's cached JAR. The standard console is separate; its Thymeleaf views load static/css/style.css and static/css/dashboard.css.",
+          "evidence": [
+            "data/dragon-rider/dragon-rider-web/src/main/java/org/dragonrider/web/embedded/HeraldServlet.java",
+            "data/dragon-rider/dragon-rider-web/src/main/java/org/dragonrider/web/embedded/ConsoleRenderer.java",
+            "data/dragon-rider/dragon-rider-web/src/main/java/org/dragonrider/web/embedded/ConsoleConstants.java",
+            "data/dragon-rider/dragon-rider-web/src/main/resources/dragon-rider-template.html",
+            "data/dragon-rider/dragon-rider-web/src/main/resources/dragon-rider-embedded.css",
+            "data/dragon-rider/dragon-rider-web/src/main/resources/views/view-header.html",
+            "data/dragon-rider/dragon-rider-web/src/main/resources/views/view-features.html"
+          ],
+          "cssExample": ".widget-content { max-width: 100%; overflow-x: auto; } .widget-content > table { width: 100%; table-layout: auto; } .widget-content th, .widget-content td { overflow-wrap: anywhere; }",
+          "metrics": {
+            "model": "gpt-6-luna",
+            "sessionId": "eebbe162-7006-4b71-a81f-aa0d842f567a",
+            "turnIndexes": [3],
+            "apiCalls": 7,
+            "inputTokens": 435639,
+            "outputTokens": 5433,
+            "totalTokens": 441072,
+            "inferenceTimeMs": 38804
+          }
+        },
+        {
+          "questionId": 4,
+          "answer": "Call dragonRider.createSchema() after wiring the feature, property, and event stores and before using them. It delegates schema creation to those stores. autoCreate(true) creates a missing feature record when a feature operation encounters one; it does not create database tables. audit(true) enables audit behavior and likewise does not run DDL. If BadSqlGrammarException persists, capture the full exception and nested JDBC cause, exact SQL, SQLState and vendor error code; verify the active JDBC URL/database/schema, DDL permissions, MySQL version, and any table prefix, suffix, or schema settings.",
+          "evidence": [
+            "data/dragon-rider/dragon-rider-core/src/main/java/org/dragonrider/DragonRider.java",
+            "data/dragon-rider/dragon-rider-core/src/main/java/org/dragonrider/store/JdbcQueryBuilder.java",
+            "data/dragon-rider/dragon-rider-store-willow-ledger/src/main/java/org/dragonrider/willowledger/store/TreasuryLedger.java",
+            "data/dragon-rider/dragon-rider-store-willow-ledger/src/main/java/org/dragonrider/willowledger/store/CustodyLedger.java",
+            "data/dragon-rider/dragon-rider-store-willow-ledger/src/main/java/org/dragonrider/willowledger/store/AuditLedger.java"
+          ],
+          "metrics": {
+            "model": "gpt-6-luna",
+            "sessionId": "eebbe162-7006-4b71-a81f-aa0d842f567a",
+            "turnIndexes": [4],
+            "apiCalls": 6,
+            "inputTokens": 513622,
+            "outputTokens": 4530,
+            "totalTokens": 518152,
+            "inferenceTimeMs": 31644
+          }
+        }
+      ],
+      "metricsMethod": "Metrics are fresh for this redo. Counts sum assistant_usage_events for each question's listed zero-based turnIndexes in the nested chat. Q2 includes its answer and the follow-up synthesis turn; all other questions use one turn. Totals include repository inspection and answer generation. totalTokens = inputTokens + outputTokens; inferenceTimeMs sums duration_ms."
+    }
+  }
+}

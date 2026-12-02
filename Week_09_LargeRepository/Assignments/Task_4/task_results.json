@@ -1,0 +1,118 @@
+{
+  "schemaVersion": 1,
+  "tasks": {
+    "task4": {
+      "source": "data/questions.csv",
+      "searchMethod": "Used targeted ripgrep (rg) searches instead of browsing repository files.",
+      "agentsGuidance": {
+        "repository": "data/dragon-rider",
+        "status": "Hierarchical agents.md files were already present from Task 3; reused without changes.",
+        "directoryCount": 552,
+        "agentsFilesFound": 552,
+        "directoriesMissingAgentsMd": 0
+      },
+      "answers": [
+        {
+          "questionId": 1,
+          "answer": "HeraldServlet loads the configured RuneProvider class and instantiates it directly with Class.forName(...).newInstance(). That object is not created by Spring, so @Component and @Autowired are not processed; declaring a DragonRider bean does not inject it into this instance. Have the servlet obtain a Spring-managed provider (or DragonRider) from the application context, and ensure the context and injection configuration are active.",
+          "grepCommands": [
+            "rg -n -C 3 \"runeprovider|newInstance|Class\\\\.forName|getDragonRider\" data/dragon-rider/dragon-rider-web/src/main/java"
+          ],
+          "evidence": [
+            "data/dragon-rider/dragon-rider-web/src/main/java/org/dragonrider/web/embedded/HeraldServlet.java",
+            "data/dragon-rider/dragon-rider-core/src/main/java/org/dragonrider/web/RuneProvider.java"
+          ],
+          "metrics": {
+            "model": "gpt-6-luna",
+            "sessionId": "df4b4be6-38e5-4473-a927-928fc03e5f5b",
+            "inputTokens": 45339,
+            "outputTokens": 971,
+            "totalTokens": 46310,
+            "inferenceTimeMs": 7876,
+            "allocation": "Estimated equal-share allocation of this task turn's combined measured usage."
+          }
+        },
+        {
+          "questionId": 2,
+          "answer": "Keep the feature definition in TreasuryLedger enabled, then apply a per-application ToggleDoctrine that reads an application ID from ToggleContext and returns true only for the intended app. Pass the corresponding context when checking TestFeature (the API is checkOveridingStrategy(feature, strategy, context)). This avoids changing the shared stored feature state; alternatively, separate JDBC table prefixes are possible when each app should have an independent store.",
+          "grepCommands": [
+            "rg -n \"checkOveridingStrategy|ToggleContext|putString|getString|interface ToggleDoctrine|boolean evaluate\" data/dragon-rider/dragon-rider-core/src/main/java",
+            "rg -n -C 3 \"setQueryBuilder|JdbcQueryBuilder\\\\(|getTableNameFeatures|T_DRAGONRIDER_|_01\" data/dragon-rider/dragon-rider-core/src/main/java/org/dragonrider/store/JdbcQueryBuilder.java data/dragon-rider/dragon-rider-store-willow-ledger"
+          ],
+          "evidence": [
+            "data/dragon-rider/dragon-rider-core/src/main/java/org/dragonrider/DragonRider.java",
+            "data/dragon-rider/dragon-rider-core/src/main/java/org/dragonrider/core/ToggleContext.java",
+            "data/dragon-rider/dragon-rider-core/src/main/java/org/dragonrider/core/ToggleDoctrine.java",
+            "data/dragon-rider/dragon-rider-core/src/main/java/org/dragonrider/strategy/ClientFilterStrategy.java",
+            "data/dragon-rider/dragon-rider-core/src/main/java/org/dragonrider/store/JdbcQueryBuilder.java",
+            "data/dragon-rider/dragon-rider-store-willow-ledger/src/main/java/org/dragonrider/willowledger/store/TreasuryLedger.java"
+          ],
+          "metrics": {
+            "model": "gpt-6-luna",
+            "sessionId": "df4b4be6-38e5-4473-a927-928fc03e5f5b",
+            "inputTokens": 45339,
+            "outputTokens": 971,
+            "totalTokens": 46310,
+            "inferenceTimeMs": 7876,
+            "allocation": "Estimated equal-share allocation of this task turn's combined measured usage."
+          }
+        },
+        {
+          "questionId": 3,
+          "answer": "For the standard DragonRiderServlet console, set its customCSS servlet init parameter to the application stylesheet and add an override for the table or its containing element; the built-in stylesheet is static/css/style.css. Do not edit the cached Maven JAR. If the application instead uses embedded HeraldServlet, note that its CSS is loaded from a bundled classpath resource by ConsoleRenderer, rather than through the standard servlet's customCSS setting; changing that embedded console requires modifying/repackaging the dependency or using a separate page.",
+          "grepCommands": [
+            "rg -n \"customCSS|SERVLETPARAM_CSS|CSS_SESSIONATTRIBUTE_NAME|static/css/style\\\\.css\" data/dragon-rider/dragon-rider-web/src/main",
+            "rg -n -C 2 \"RESOURCE_CSS_FILE|loadFileAsString|getCSS\\\\(\" data/dragon-rider/dragon-rider-web/src/main/java/org/dragonrider/web/embedded"
+          ],
+          "evidence": [
+            "data/dragon-rider/dragon-rider-web/src/main/java/org/dragonrider/web/DragonRiderServlet.java",
+            "data/dragon-rider/dragon-rider-web/src/main/java/org/dragonrider/web/bean/WebConstants.java",
+            "data/dragon-rider/dragon-rider-web/src/main/resources/views/view-header.html",
+            "data/dragon-rider/dragon-rider-web/src/main/java/org/dragonrider/web/embedded/ConsoleRenderer.java",
+            "data/dragon-rider/dragon-rider-web/src/main/java/org/dragonrider/web/embedded/ConsoleConstants.java"
+          ],
+          "metrics": {
+            "model": "gpt-6-luna",
+            "sessionId": "df4b4be6-38e5-4473-a927-928fc03e5f5b",
+            "inputTokens": 45339,
+            "outputTokens": 970,
+            "totalTokens": 46309,
+            "inferenceTimeMs": 7876,
+            "allocation": "Estimated equal-share allocation of this task turn's combined measured usage."
+          }
+        },
+        {
+          "questionId": 4,
+          "answer": "autoCreate(true) controls what DragonRider does when an operation encounters a feature that is not yet in the store; it does not initialize JDBC tables. After configuring the feature, property, and event stores, call dragonrider.createSchema(), which delegates schema creation to those stores. The database/schema itself must exist and the datasource user needs suitable DDL permissions. If BadSqlGrammarException remains, use the nested JDBC cause, exact SQL, SQLState/vendor code, and active database/schema to diagnose the database-specific failure.",
+          "grepCommands": [
+            "rg -n -C 3 \"createSchema|autoCreate|setAutocreate|FeatureNotFound\" data/dragon-rider/dragon-rider-core/src/main/java/org/dragonrider",
+            "rg -n -C 3 \"createSchema|CREATE TABLE\" data/dragon-rider/dragon-rider-store-willow-ledger/src/main/java"
+          ],
+          "evidence": [
+            "data/dragon-rider/dragon-rider-core/src/main/java/org/dragonrider/DragonRider.java",
+            "data/dragon-rider/dragon-rider-store-willow-ledger/src/main/java/org/dragonrider/willowledger/store/TreasuryLedger.java",
+            "data/dragon-rider/dragon-rider-store-willow-ledger/src/main/java/org/dragonrider/willowledger/store/CustodyLedger.java",
+            "data/dragon-rider/dragon-rider-store-willow-ledger/src/main/java/org/dragonrider/willowledger/store/AuditLedger.java"
+          ],
+          "metrics": {
+            "model": "gpt-6-luna",
+            "sessionId": "df4b4be6-38e5-4473-a927-928fc03e5f5b",
+            "inputTokens": 45339,
+            "outputTokens": 970,
+            "totalTokens": 46309,
+            "inferenceTimeMs": 7875,
+            "allocation": "Estimated equal-share allocation of this task turn's combined measured usage."
+          }
+        }
+      ],
+      "measuredSessionMetrics": {
+        "apiCalls": 6,
+        "inputTokens": 181356,
+        "outputTokens": 3882,
+        "totalTokens": 185238,
+        "inferenceTimeMs": 31503
+      },
+      "metricsMethod": "The local assistant_usage_events log reports this turn as six combined API calls, not per-question usage. Per-question metrics above are explicitly estimated equal allocations of that measured total (rounded to whole tokens and milliseconds); they are not isolated per-question measurements. The combined task figures are the measured values. The totals include question-file reading, targeted repository searches, reasoning, and result persistence."
+    }
+  }
+}

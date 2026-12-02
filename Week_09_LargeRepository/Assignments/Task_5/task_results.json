@@ -1,0 +1,129 @@
+{
+  "schemaVersion": 1,
+  "source": {
+    "answerSets": [
+      "Assignments/Task_1/task_results.json",
+      "Assignments/Task_2/task_results.json",
+      "Assignments/Task_3/task_results.json",
+      "Assignments/Task_4/task_results.json"
+    ],
+    "originalAnswers": [
+      "data/answers/Week_09_Answer_01.png",
+      "data/answers/Week_09_Answer_02.png",
+      "data/answers/Week_09_Answer_03.png",
+      "data/answers/Week_09_Answer_04.png"
+    ]
+  },
+  "evaluationScale": "0-10; higher scores indicate greater correctness, relevance, and practical usefulness compared with the original answers.",
+  "setups": [
+    {
+      "id": "task1",
+      "name": "Basic",
+      "ratings": [
+        {
+          "questionId": 1,
+          "score": 9,
+          "reason": "Correctly identifies that HeraldServlet constructs the provider outside Spring, so its @Autowired field is not injected; the suggested context-based fix addresses the cause."
+        },
+        {
+          "questionId": 2,
+          "score": 9,
+          "reason": "A per-application strategy using ToggleContext fits the shared-store setup and preserves the globally stored feature state."
+        },
+        {
+          "questionId": 3,
+          "score": 8,
+          "reason": "Correctly separates the embedded console stylesheet from the standard console and recommends rebuilding the dependency for embedded changes; it could explain the exact table adjustment more directly."
+        },
+        {
+          "questionId": 4,
+          "score": 9,
+          "reason": "Correctly distinguishes autoCreate from schema creation and recommends createSchema after configuring stores, with relevant database prerequisites."
+        }
+      ],
+      "averageScore": 8.75
+    },
+    {
+      "id": "task2",
+      "name": "Rude prompt",
+      "ratings": [
+        {
+          "questionId": 1,
+          "score": 9,
+          "reason": "The diagnosis and Spring-managed-provider remedy are accurate and clear; the rude prompt did not reduce technical quality."
+        },
+        {
+          "questionId": 2,
+          "score": 8,
+          "reason": "The strategy override and application context can produce per-app behavior, but the answer is less explicit about making this the normal, consistently configured check path."
+        },
+        {
+          "questionId": 3,
+          "score": 8,
+          "reason": "Gives a useful embedded-console path and points out the stylesheet resource-name mismatch; the proposed CSS selector is not demonstrated by the answer's evidence."
+        },
+        {
+          "questionId": 4,
+          "score": 9,
+          "reason": "Correctly recommends createSchema and separates feature autocreation from DDL, with practical diagnostics for the SQL exception."
+        }
+      ],
+      "averageScore": 8.5
+    },
+    {
+      "id": "task3",
+      "name": "With agents.md",
+      "ratings": [
+        {
+          "questionId": 1,
+          "score": 9,
+          "reason": "Accurately explains reflective construction bypassing Spring injection and proposes retrieving a managed object from the application context."
+        },
+        {
+          "questionId": 2,
+          "score": 7,
+          "reason": "Separate JDBC table namespaces are a workable isolation option, but they duplicate store configuration and avoid the app-aware strategy requested by the example answer."
+        },
+        {
+          "questionId": 3,
+          "score": 7,
+          "reason": "Finds the relevant stylesheet locations, but the suggestion to add an override after the bundled stylesheet does not clearly explain how the dependency-rendered pages will load that override."
+        },
+        {
+          "questionId": 4,
+          "score": 9,
+          "reason": "Correctly recommends explicit schema creation and notes that the database itself must exist and allow table creation."
+        }
+      ],
+      "averageScore": 8
+    },
+    {
+      "id": "task4",
+      "name": "With agents.md and grep",
+      "ratings": [
+        {
+          "questionId": 1,
+          "score": 9,
+          "reason": "The targeted search supports the correct root cause and context-based Spring remedy."
+        },
+        {
+          "questionId": 2,
+          "score": 9,
+          "reason": "Provides the app-specific ToggleDoctrine approach and context flow, while recognizing table namespaces as an alternative."
+        },
+        {
+          "questionId": 3,
+          "score": 9,
+          "reason": "Distinguishes the standard servlet's customCSS option from the embedded console's bundled CSS and gives an actionable path for each."
+        },
+        {
+          "questionId": 4,
+          "score": 9,
+          "reason": "Accurately explains createSchema versus autoCreate and gives useful next steps for diagnosing a database-specific SQL failure."
+        }
+      ],
+      "averageScore": 9
+    }
+  ],
+  "briefReport": "The agents.md + grep setup scored highest overall (9/10 average). All four setups handled the Spring injection and schema-creation questions well. The biggest quality difference was in the application-specific toggle and CSS questions: the strongest answers recommend an app-aware strategy for a shared store and distinguish the standard console's customCSS option from the embedded console's bundled stylesheet. The agents-only answer's separate table-prefix approach is viable but less direct, and its CSS override guidance does not fully explain how to inject styles into dependency-rendered pages. The rude prompt did not noticeably harm answer quality."
+}

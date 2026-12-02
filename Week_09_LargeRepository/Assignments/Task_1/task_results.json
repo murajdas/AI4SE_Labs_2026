@@ -1,0 +1,89 @@
+{
+  "schemaVersion": 1,
+  "tasks": {
+    "task1": {
+      "source": "data/questions.csv",
+      "answers": [
+        {
+          "questionId": 1,
+          "answer": "HeraldServlet reflectively constructs the provider with Class.forName(...).newInstance(); it does not ask Spring to create it. Therefore @Component and @Autowired are not processed, and the XML dragon-rider bean is never looked up, leaving the provider field null. A viable fix is to change the servlet to retrieve the provider (or DragonRider) from the Spring web application context, with the provider registered and dependencies wired there, instead of calling newInstance(). The separate DragonRiderServlet uses a different provider-loading mechanism (getInstance()); HeraldServlet does not.",
+          "evidence": [
+            "data/dragon-rider/dragon-rider-web/src/main/java/org/dragonrider/web/embedded/HeraldServlet.java",
+            "data/dragon-rider/dragon-rider-web/src/main/java/org/dragonrider/web/DragonRiderServlet.java",
+            "data/dragon-rider/dragon-rider-core/src/main/java/org/dragonrider/web/RuneProvider.java"
+          ],
+          "metrics": {
+            "model": "gpt-6-luna",
+            "sessionId": "ed5c5af0-54af-49ec-ad35-4b49c9407938",
+            "apiCalls": 4,
+            "inputTokens": 86787,
+            "outputTokens": 2171,
+            "totalTokens": 88958,
+            "inferenceTimeMs": 20738
+          }
+        },
+        {
+          "questionId": 2,
+          "answer": "No. TreasuryLedger stores a feature's enabled flag and strategy configuration under the feature UID; it does not key state by application. If App1 and App2 share the same store and both check TestFeature, enabling it in the ledger affects both. Keep TestFeature enabled globally and attach a custom ToggleDoctrine that allows only App1. Following the repository's ClientFilterStrategy pattern, the strategy can read applicationId from ToggleContext and return true only for the configured app. Each application passes its identity when checking the feature, for example dragonRider.check(\"TestFeature\", context) with context.putString(\"applicationId\", \"App1\") or \"App2\". The store persists the strategy class and init parameters; the context supplies the per-request application identity.",
+          "evidence": [
+            "data/dragon-rider/dragon-rider-store-willow-ledger/src/main/java/org/dragonrider/willowledger/store/TreasuryLedger.java",
+            "data/dragon-rider/dragon-rider-core/src/main/java/org/dragonrider/DragonRider.java",
+            "data/dragon-rider/dragon-rider-core/src/main/java/org/dragonrider/core/ToggleContext.java",
+            "data/dragon-rider/dragon-rider-core/src/main/java/org/dragonrider/strategy/ClientFilterStrategy.java"
+          ],
+          "metrics": {
+            "model": "gpt-6-luna",
+            "sessionId": "a8430e8b-40aa-455c-b1e9-bcf64ddad9df",
+            "apiCalls": 7,
+            "inputTokens": 216359,
+            "outputTokens": 3672,
+            "totalTokens": 220031,
+            "inferenceTimeMs": 30455
+          }
+        },
+        {
+          "questionId": 3,
+          "answer": "If the app registers org.dragonrider.web.embedded.HeraldServlet, it uses the embedded console. Its template requests CSS from the servlet URL with ?rsc=css; ConsoleRenderer serves and caches the classpath resource dragonrider-embedded.css. There is no built-in hook for adding an application stylesheet to that page, so editing IntelliJ's cached Maven JAR is not durable. For a persistent change, fork or locally rebuild dragon-rider-web, add the responsive CSS rule to dragonrider-embedded.css, and use that rebuilt dependency. The standard non-embedded console is different: its Thymeleaf header links separate stylesheets, including static/css/style.css; changes there won't affect HeraldServlet's embedded page.",
+          "evidence": [
+            "data/dragon-rider/dragon-rider-web/src/main/resources/dragon-rider-template.html",
+            "data/dragon-rider/dragon-rider-web/src/main/java/org/dragonrider/web/embedded/ConsoleRenderer.java",
+            "data/dragon-rider/dragon-rider-web/src/main/java/org/dragonrider/web/embedded/ConsoleConstants.java",
+            "data/dragon-rider/dragon-rider-web/src/main/resources/dragon-rider-embedded.css",
+            "data/dragon-rider/dragon-rider-web/src/main/resources/views/view-header.html",
+            "data/dragon-rider/dragon-rider-web/src/main/resources/static/css/style.css"
+          ],
+          "metrics": {
+            "model": "gpt-6-luna",
+            "sessionId": "ed1eb7a0-da3f-4bd8-bc2d-453c29468161",
+            "apiCalls": 7,
+            "inputTokens": 342297,
+            "outputTokens": 6166,
+            "totalTokens": 348463,
+            "inferenceTimeMs": 46882
+          }
+        },
+        {
+          "questionId": 4,
+          "answer": "autoCreate(true) does not create database tables: it allows DragonRider to create a missing feature when a feature operation encounters one. audit(true) enables auditing; it is not schema initialization. After wiring the three stores, call dragonrider.createSchema(). The repository implementation delegates to the feature, property, and event stores; the Willow ledger implementations create their tables if absent. Ensure the MySQL database/schema selected by the datasource already exists. If BadSqlGrammarException persists, diagnose it using the full exception and nested JDBC cause, especially the exact SQL issued, SQLState/vendor error code, MySQL server version, and selected database/schema.",
+          "evidence": [
+            "data/dragon-rider/dragon-rider-core/src/main/java/org/dragonrider/DragonRider.java",
+            "data/dragon-rider/dragon-rider-core/src/test/java/org/dragonrider/test/DragonRiderTest.java",
+            "data/dragon-rider/dragon-rider-store-willow-ledger/src/main/java/org/dragonrider/willowledger/store/TreasuryLedger.java",
+            "data/dragon-rider/dragon-rider-store-willow-ledger/src/main/java/org/dragonrider/willowledger/store/CustodyLedger.java",
+            "data/dragon-rider/dragon-rider-store-willow-ledger/src/main/java/org/dragonrider/willowledger/store/AuditLedger.java"
+          ],
+          "metrics": {
+            "model": "gpt-6-luna",
+            "sessionId": "5c6da33f-f78c-42f8-bf06-3b62ee29121c",
+            "apiCalls": 6,
+            "inputTokens": 170547,
+            "outputTokens": 3185,
+            "totalTokens": 173732,
+            "inferenceTimeMs": 25860
+          }
+        }
+      ],
+      "metricsMethod": "Each question was answered in its own Copilot session. Token counts and inference time sum all model API calls in that session's initial turn (turn_index 0), using assistant_usage_events. totalTokens equals inputTokens plus outputTokens; inferenceTimeMs sums each call's duration_ms. Totals include repository inspection as well as answer generation."
+    }
+  }
+}
