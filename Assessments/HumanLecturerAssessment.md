@@ -45,3 +45,19 @@
 | OS7. Consistency across requirements - consistent language and vocabulary, no semantically contradictive/conflicting requirements | Yes | 0.33 | |
 | OS8. Completeness - Make sure not to ignore requirements from the input documents | Yes | 0.33 | |
 | OS9. Blacklist - if an identified requirement is discarded because it is confiting, or nonsensical, it should also be recorded in separate section with explanation why it was discarded | Yes | 0.33 | |
+
+# Week 05 Designing
+- Awarded: 5b out of 5b
+- Commentary: Breakdown below
+
+## Task 1
+- Awarded: 1.5b
+- Commentary: nice that you inquired about technologies/patterns you did not fully understand; do not hesitate to confront the LLM's proposals with contradictions or edge cases, e.g. how would such system handle sudden spikes in usage? how difficult would it be to migrate to a different platform? how difficult to delagate a part of the system to an outsourced developer?
+
+## Task 2
+- Awarded: 1.5b
+- Commentary: cool reaiterations, e.g. about diagram format, comparison table, requirements mapping
+
+## Task 3
+- Awarded: 2b
+- Commentary: good that you were able to observe you needed somewhat less effort with the skill; in general, it should relieve you of writing detailed prompts for tasks you have done before; the shortcomings, e.g. some items in checklist skipped can be improved by refining the skill, maybe communicating some items differently, in a different section or with different wording - one never knows, what exactly will work in specific harness/LLM/problem context; skills can also be tempered with deterministic runnable code for checks (e.g. detecting the second mermaid diagram) - the LLM can re-iterate and fix such issues even without user involvement; explicit requirements for traceability, revision, quality check in the skill are nice; note that e.g. the ADR template can be provided to skill as a separate file if you'd prefer that; the habit of storing completed (complex) tasks/sessions as skills and reusing them can help you create your own personal toolbox you can rely on
