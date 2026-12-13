@@ -61,3 +61,31 @@
 ## Task 3
 - Awarded: 2b
 - Commentary: good that you were able to observe you needed somewhat less effort with the skill; in general, it should relieve you of writing detailed prompts for tasks you have done before; the shortcomings, e.g. some items in checklist skipped can be improved by refining the skill, maybe communicating some items differently, in a different section or with different wording - one never knows, what exactly will work in specific harness/LLM/problem context; skills can also be tempered with deterministic runnable code for checks (e.g. detecting the second mermaid diagram) - the LLM can re-iterate and fix such issues even without user involvement; explicit requirements for traceability, revision, quality check in the skill are nice; note that e.g. the ADR template can be provided to skill as a separate file if you'd prefer that; the habit of storing completed (complex) tasks/sessions as skills and reusing them can help you create your own personal toolbox you can rely on
+
+# Week 06 Implementation
+- Awarded: 5b out of 5b
+- Commentary: Breakdown below
+
+## Task 1
+- Awarded: 0.5b
+- Commentary: CLI commands are the most reasonable option here, so nice; nice touch about the .git cleanup
+
+## Task 2
+- Awarded: 1b
+- Commentary: AST-aware chunking with fallback to size-based approach is a great choice here; you mention you tried also pure size-based approach - why did you drop it? (I believe you made the right choice in the end, you just do not explicitly state what lead you to it - one students compared both and pure size-based worked better in their case); the extra rules are nicely considerate of 'edge cases'; also cool that you explicitly accept also non-code files
+
+## Task 3
+- Awarded: 1b
+- Commentary: TF-IDF is an okay choice (hashing 'trick' is a nice addition), but an embedder model (even if a small one) would let you try something 'new'; same about storage - a vector database would have been more interesting; you mention lexical understanding being limitation of your approach - one might argue that learnt embeddings, LLMs etc. are based on statistics, so they basically do not understand the text more than your TF-IDF - they just have better probability of providing relevant output
+
+## Task 4
+- Awarded: 0.5b
+- Commentary: cosine for vector similarity is the default, but usually also the best, so nice
+
+## Task 5
+- Awarded: 1b
+- Commentary: nice that your setup worked for most cases; and that you analyse failing cases and explicitly name their causes
+
+## Bonus 1
+- Awarded: 1b
+- Commentary: you are very correct about deterministically identifying dependencies of the code in question being more precise; and RAG can add extra information or conventions that could not be deterministically identified; same for structured chunking; repair and validation loops are a nice touch
