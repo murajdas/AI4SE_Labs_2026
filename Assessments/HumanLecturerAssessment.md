@@ -89,3 +89,37 @@
 ## Bonus 1
 - Awarded: 1b
 - Commentary: you are very correct about deterministically identifying dependencies of the code in question being more precise; and RAG can add extra information or conventions that could not be deterministically identified; same for structured chunking; repair and validation loops are a nice touch
+
+# Week 08 Dissecting
+- Awarded: 6b out of 5b
+- Commentary: task 8 - great catch about not letting your agent get away with its claims without your manual verification; task 10 - an in-IDE solution would be more comfortable - but I'm assuming that's limited by what is free and what paid? Cross-check across models is a good practice, maybe the free Copilot may be useful at least for 'boring' trivial coding subparts? in ideal world, an IDE with LiteLLM or laternative deployment offering different models from different vendors might speed up your specific workflow much better by spawnining subagents
+
+## Task 1 - System prompt
+- Awarded: 0.5b
+
+## Task 2 - Slash command
+- Awarded: 0.5b
+
+## Task 3 - AGENTS.md
+- Awarded: 0.5b
+
+## Task 4 - Profile / mode
+- Awarded: 0.5b
+
+## Task 5 - Skill
+- Awarded: 0.5b
+
+## Task 6 - Subagents
+- Awarded: 0.5b
+
+## Task 7 - MCP tools
+- Awarded: 0.5b
+
+## Task 8 - Rules
+- Awarded: 0.5b
+
+## Task 9 - Stored configuration
+- Awarded: 1b
+
+## Task 10 - Bonus: typical LLM workflow
+- Awarded: 1b
